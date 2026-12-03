@@ -1,5 +1,6 @@
 {
   "name": "mandi",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./site", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+  "assets": { "directory": "./site", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
 }
