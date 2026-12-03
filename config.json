@@ -1,0 +1,25 @@
+{
+  "name": "आज का मंडी भाव",
+  "short": "मंडी भाव",
+  "base": "https://example.in",
+  "ads": "",
+  "goatcounter": "",
+  "whatsapp": "",
+  "states": {
+    "Rajasthan": ["राजस्थान", "rajasthan"],
+    "Madhya Pradesh": ["मध्य प्रदेश", "madhya-pradesh"],
+    "Uttar Pradesh": ["उत्तर प्रदेश", "uttar-pradesh"],
+    "Haryana": ["हरियाणा", "haryana"],
+    "Punjab": ["पंजाब", "punjab"],
+    "Gujarat": ["गुजरात", "gujarat"],
+    "Maharashtra": ["महाराष्ट्र", "maharashtra"],
+    "Chattisgarh": ["छत्तीसगढ़", "chhattisgarh"],
+    "Chhattisgarh": ["छत्तीसगढ़", "chhattisgarh"],
+    "NCT of Delhi": ["दिल्ली", "delhi"],
+    "Delhi": ["दिल्ली", "delhi"],
+    "Uttarakhand": ["उत्तराखंड", "uttarakhand"],
+    "Himachal Pradesh": ["हिमाचल प्रदेश", "himachal-pradesh"],
+    "Bihar": ["बिहार", "bihar"],
+    "Jharkhand": ["झारखंड", "jharkhand"]
+  }
+}
