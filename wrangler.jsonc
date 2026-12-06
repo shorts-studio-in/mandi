@@ -3,5 +3,5 @@
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "routes": [ { "pattern": "kisanrates.com", "custom_domain": true }, { "pattern": "www.kisanrates.com", "custom_domain": true } ],
-  "assets": { "directory": "./site", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash", "run_worker_first": ["/__probe"] }
+  "assets": { "directory": "./site", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash", "run_worker_first": ["/__probe", "/rate/*", "/en/rate/*", "/kn/rate/*"] }
 }

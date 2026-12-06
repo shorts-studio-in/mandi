@@ -1,7 +1,7 @@
 /* Mandi bhav: the painted rate board at the mandi gate. Board green, mustard-yellow figures. */
 :root{color-scheme:light dark;--bg:light-dark(#fbfcf8,#0d1a12);--ink:light-dark(#16241b,#e6efe8);--mute:light-dark(#536659,#9fb3a5);--line:light-dark(#dbe4dc,#24392b);--panel:light-dark(#ffffff,#132519);--board:#12402a;--board2:#0e3221;--mus:#f2c230;--best:light-dark(#a87a00,#f2c230);--dot:light-dark(#7d9384,#6f8a78);--up:light-dark(#137a3a,#5fd38a);--dn:light-dark(#b3261e,#ff8a80);--link:light-dark(#0f5b38,#9fe0b8)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--link)}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1100px;margin:0 auto}
@@ -103,3 +103,14 @@ td a{font-weight:600}
 .msp .scale .f{background:var(--mus)}.msp .scale .t{background:var(--ink)}
 .msp small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
 .c-msp .gap{font-weight:700}.c-msp .gap.up{color:var(--up)}.c-msp .gap.dn{color:var(--dn)}
+.board .upd{margin:4px 0 0;font-size:13px;opacity:.8}
+.nav .lang{font-weight:600}
+/* crop x mandi history chart: modal line over a min-max band */
+.chart{margin:6px 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:17px Mukta,sans-serif;fill:var(--mute)}
+.chart .g{stroke:var(--line);stroke-width:1}
+.chart .b{fill:var(--mus);opacity:.28}
+.chart .l{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.chart .d{fill:var(--mus);stroke:var(--ink);stroke-width:2}
+.rate .v{white-space:nowrap}
