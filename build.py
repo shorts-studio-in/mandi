@@ -19,6 +19,7 @@ DATA = os.environ.get("MANDI_DATA", os.path.join(HERE, "data"))
 OUT = os.environ.get("MANDI_OUT", os.path.join(HERE, "site"))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf8"))
 NM = json.load(open(os.path.join(HERE, "names.json"), encoding="utf8"))
+MSP = json.load(open(os.path.join(HERE, "msp.json"), encoding="utf8"))
 BASE = CFG["base"].rstrip("/")
 NAMES = {"hi": (CFG["name"], CFG["short"]), "en": (CFG.get("name_en", "Today's Mandi Prices"), CFG.get("short_en", "Mandi Prices"))}
 LANG, P = "hi", ""          # set per build pass: language and URL prefix
@@ -138,7 +139,7 @@ def load():
 def page(path, title, desc, body, crumbs=(), share=""):
     """path is language-neutral ("/rajasthan/"); the English copy is written under /en/."""
     home = P + "/"
-    nav = "".join(f'<a href="{h}">{x}</a>' for h, x in [(home, T("होम", "Home")), (P + "/bhav/", T("सभी फ़सलें", "All crops")), (home + "#states", T("राज्य", "States"))])
+    nav = "".join(f'<a href="{h}">{x}</a>' for h, x in [(home, T("होम", "Home")), (P + "/bhav/", T("सभी फ़सलें", "All crops")), (P + "/msp/", "MSP"), (home + "#states", T("राज्य", "States"))])
     other = ("" if LANG == "en" else "/en") + path
     nav += f'<a class="lang" href="{other}" hreflang="{"hi" if LANG == "en" else "en"}" lang="{"hi" if LANG == "en" else "en"}">{"हिंदी" if LANG == "en" else "English"}</a>'
     cr = ""
@@ -272,6 +273,36 @@ def bars(items, unit=""):  # [(label, sub, value, href)] horizontal bars, html r
         f'<a class="bar{" lead" if i == 0 else ""}" href="{h}"><span class="bl">{E(l)}<small>{E(s)}</small></span><span class="bt"><i style="width:{v / hi * 100:.1f}%"></i></span><span class="bv">{inr(v)}</span></a>'
         for i, (l, s, v, h) in enumerate(items)) + "</div>"
 
+
+# ---------------------------------------------------------------- MSP
+def msp_of(cs):
+    m = MSP["crops"].get(cs)
+    if not m: return None
+    season = MSP["seasons"][m["season"]]
+    return m["msp"], season[LANG], m.get("note_" + LANG, ""), season["source"]
+
+def msp_gap(v, msp, short=False):
+    d = round(v - msp)
+    pct = d / msp * 100
+    if d == 0: return '<span class="gap">' + T("MSP के बराबर", "at MSP") + "</span>"
+    if short: return f'<span class="gap {"up" if d > 0 else "dn"}">{"+" if d > 0 else "−"}{inr(abs(d))}<span class="mk">{abs(pct):.0f}%</span></span>'
+    cls = "up" if d > 0 else "dn"
+    word = T("MSP से ऊपर", "above MSP") if d > 0 else T("MSP से नीचे", "below MSP")
+    return f'<span class="gap {cls}">{inr(abs(d))} ({abs(pct):.0f}%) {word}</span>'
+
+def msp_box(cs, today, where=""):
+    m = msp_of(cs)
+    if not m: return ""
+    msp, season, note, src = m
+    lo, hi = min(msp, today) * .85, max(msp, today) * 1.15
+    p = lambda v: (v - lo) / (hi - lo) * 100
+    label = T(f"सरकारी MSP ({season})", f"Government MSP ({season})") + (f" · {E(note)}" if note else "")
+    return (f'<div class="msp" role="group" aria-label="MSP"><div class="ml">{label}</div>'
+            f'<div class="mv"><b>{inr(msp)}</b><span>{T("आज का औसत", "Today\'s average")}{E(where)}: <b>{inr(today)}</b></span>{msp_gap(today, msp)}</div>'
+            f'<div class="scale" aria-hidden="true"><i class="f" style="left:{p(msp):.1f}%"></i><i class="t" style="left:{p(today):.1f}%"></i></div>'
+            f'<small>{T("पीली रेखा = MSP, काली = आज का मंडी औसत (मॉडल भाव का मध्य मान)। MSP सरकारी ख़रीद का न्यूनतम भाव है; मंडी का भाव रोज़ बदलता है।", "Yellow mark = MSP, dark mark = today\'s mandi average (median of modal prices). MSP is the floor for government procurement; mandi prices change daily.")} '
+            f'<a href="{src}" rel="noopener" target="_blank">{T("स्रोत", "Source")}</a></small></div>')
+
 # ---------------------------------------------------------------- build
 def use_lang(lang, rows):
     global LANG, P, NAME, SHORT
@@ -300,7 +331,7 @@ def build_lang(rows, latest):
     top3 = ", ".join(by_crop[c][0]["ch"] for c in crop_rank[:4])
     body = board(T("आज का मंडी भाव", "Today's mandi prices"), f"<b>{L}</b> · {mc(nmandi(rows))} · {len(rows)} {PRICES} · {QTL}", rate_cards(cards))
     body += f'<section class="pad" id="states"><div class="wrap"><h2>{T("अपना राज्य चुनें", "Choose your state")}</h2><div class="tiles">{sg}</div></div></section>'
-    body += f'<section class="pad"><div class="wrap"><h2>{T("फ़सल के अनुसार भाव", "Prices by crop")}</h2><div class="chips">{cl}</div></div></section>'
+    body += f'<section class="pad"><div class="wrap"><h2>{T("फ़सल के अनुसार भाव", "Prices by crop")}</h2><div class="chips">{cl}</div><p class="more" style="margin-top:16px"><a href="{P}/msp/">{T("किन फ़सलों का भाव आज MSP से नीचे है? देखें →", "Which crops are below MSP today? See →")}</a></p></div></section>'
     page("/", T(f"आज का मंडी भाव {sd} – {top3} के ताज़ा भाव", f"Mandi prices today {sd} – {top3} rates"),
          T(f"{L} के ताज़ा मंडी भाव: {nmandi(rows)} मंडियों से सरकारी आँकड़े। हर मंडी, हर फ़सल का न्यूनतम, अधिकतम और औसत भाव।",
            f"Latest mandi prices for {L}: official data from {mc(nmandi(rows))} across India. Min, max and modal price for every crop in every mandi."), body)
@@ -378,6 +409,8 @@ def build_lang(rows, latest):
         sts = sorted(bs, key=lambda s: -nmandi(bs[s]))
         cards = [(bs[s][0]["sth"], med([r["md"] for r in bs[s]]), avg_of(nmandi(bs[s])), f"{P}/bhav/{c}/{s}/") for s in sts[:4]]
         body = board(T(f"{E(ch)} का भाव आज", f"{E(ch)} price today"), f"<b>{L}</b> · {mc(nmandi(cr))} · {T('औसत', 'average')} {avg(cr)} {T('प्रति क्विंटल', 'per quintal')}", rate_cards(cards))
+        mb = msp_box(c, med([r["md"] for r in cr]), T(" (सभी मंडियाँ)", " (all mandis)"))
+        if mb: body += f'<section class="pad"><div class="wrap">{mb}</div></section>'
         body += (f'<section class="pad"><div class="wrap"><h2>{T(f"आज {E(ch)} का सबसे ऊँचा भाव कहाँ", f"Where {E(ch)} fetches the most today")}</h2><p class="lede">'
                  + T(f"औसत (मॉडल) भाव के अनुसार ऊपर की {len(top)} मंडियाँ। किस्म और गुणवत्ता से भाव अलग होते हैं।", f"Top {len(top)} mandis by modal price. Prices differ by variety and quality.") + "</p>"
                  + bars([(r["mkh"], f'{r["dih"]}, {r["sth"]}' + (f' · {r["vn"]}' if r["vn"] else ""), r["md"], mk_url(r)) for r in top]) + "</div></section>")
@@ -391,6 +424,8 @@ def build_lang(rows, latest):
             sr = sorted(sr, key=lambda r: -r["md"])
             body = board(T(f"{E(sth)} में {E(ch)} का भाव आज", f"{E(ch)} price in {E(sth)} today"),
                          f"<b>{L}</b> · {mc(nmandi(sr))} · {T('औसत', 'average')} {avg(sr)} · {T('सबसे ऊँचा', 'highest')} {inr(sr[0]['md'])} ({E(sr[0]['mkh'])})")
+            mb = msp_box(c, med([r["md"] for r in sr]), f" ({sth})")
+            if mb: body += f'<section class="pad"><div class="wrap">{mb}</div></section>'
             body += (f'<section class="pad"><div class="wrap"><h2>{T("सबसे ऊँचे भाव वाली मंडियाँ", "Mandis with the highest price")}</h2>' + bars([(r["mkh"], r["dih"] + (f' · {r["vn"]}' if r["vn"] else ""), r["md"], mk_url(r)) for r in sr[:12]]) + "</div></section>")
             body += (f'<section class="pad"><div class="wrap"><h2>{T(f"{E(sth)} की सभी मंडियों में {E(ch)}", f"{E(ch)} in every mandi of {E(sth)}")}</h2>'
                      + table(sr, latest, ["place", "min", "max", "modal", "chg"], search=len(sr) > 8, share_title=T(f"{sth} में {ch} का भाव, {sd} (₹/क्विंटल)", f"{ch} price in {sth}, {sd} (₹/quintal)"))
@@ -399,6 +434,30 @@ def build_lang(rows, latest):
                  T(f"{L}: {sth} की {nmandi(sr)} मंडियों में {ch} का आज का भाव। सबसे ऊँचा {inr(sr[0]['md'])} {sr[0]['mkh']} में।",
                    f"{L}: today's {ch} price in {mc(nmandi(sr))} of {sth}. Highest {inr(sr[0]['md'])} at {sr[0]['mkh']}."), body,
                  [("/bhav/", ALL), (f"/bhav/{c}/", ch), (None, sth)])
+
+    # ---- MSP vs mandi price
+    mrows = []
+    for cs_, m in MSP["crops"].items():
+        if cs_ not in by_crop: continue
+        cr = by_crop[cs_]; v = med([r["md"] for r in cr]); msp, season, note, _ = msp_of(cs_)
+        mrows.append((v - msp, f'<tr><td><a href="{P}/bhav/{cs_}/">{E(cr[0]["ch"])}</a>' + (f'<span class="mk">{E(note)}</span>' if note else "")
+                     + f'<span class="mk">{season}</span></td><td class="num">{inr(msp)}</td><td class="num">{inr(v)}<span class="mk">{mc(nmandi(cr))}</span></td><td class="num c-msp">{msp_gap(v, msp, True)}</td></tr>'))
+    mrows.sort(key=lambda x: x[0])
+    MSPT = T("MSP बनाम आज का मंडी भाव", "MSP vs today's mandi price")
+    if mrows:
+        below = sum(1 for g, _ in mrows if g < 0)
+        mb = (f'<section class="pad"><div class="wrap"><p class="lede">' + T(
+                f"सरकार हर सीज़न {len(MSP['crops'])} फ़सलों का न्यूनतम समर्थन मूल्य (MSP) तय करती है। नीचे हर फ़सल का MSP और आज देश भर की मंडियों का औसत भाव है। आज {len(mrows)} में से {below} फ़सलें MSP से नीचे बिक रही हैं।",
+                f"The government fixes a Minimum Support Price (MSP) for {len(MSP['crops'])} crops each season. Below is each crop's MSP next to today's average price across India's mandis. Today {below} of {len(mrows)} crops are trading below MSP.")
+              + f'</p><div class="scroll"><table><thead><tr><th>{T("फ़सल", "Crop")}</th><th class="num">MSP</th><th class="num">{T("आज का औसत", "Today")}</th><th class="num">{T("अंतर", "Difference")}</th></tr></thead><tbody>'
+              + "".join(r for _, r in mrows) + "</tbody></table></div><p class=\"lede\" style=\"margin-top:12px\">"
+              + T("मंडी औसत = आज सभी मंडियों के मॉडल भाव का मध्य मान। अपनी मंडी का भाव देखने के लिए फ़सल पर टैप करें। MSP: खरीफ़ 2026-27 (13 मई 2026) और रबी 2027-28 (30 सितंबर 2026), केंद्रीय मंत्रिमंडल।",
+                  "Mandi average = median of today's modal prices across all mandis. Tap a crop for your mandi's price. MSP: Kharif 2026-27 (13 May 2026) and Rabi 2027-28 (30 Sep 2026), Union Cabinet.")
+              + "</p></div></section>")
+        page("/msp/", T(f"MSP बनाम आज का मंडी भाव {sd} – किन फ़सलों का भाव MSP से नीचे", f"MSP vs mandi price today {sd} – which crops sell below MSP"),
+             T(f"{L}: {len(mrows)} फ़सलों का सरकारी MSP और आज का मंडी भाव एक साथ। गेहूं, धान, सरसों, चना, सोयाबीन, कपास और अन्य।",
+               f"{L}: government MSP and today's mandi price side by side for {len(mrows)} crops: wheat, paddy, mustard, gram, soybean, cotton and more."),
+             board(MSPT, f"<b>{L}</b> · ₹ {T('प्रति क्विंटल', 'per quintal')}") + mb, [(None, "MSP")])
 
     # ---- static pages
     ABOUT = T("हमारे बारे में", "About")

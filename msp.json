@@ -1,0 +1,30 @@
+{
+ "_note": "Minimum Support Prices, Rs per quintal. Kharif: KMS 2026-27 (CCEA 13 May 2026). Rabi: RMS 2027-28 (CCEA 30 Sep 2026). Checked against PIB/AIR and two news sources. Keys are crop slugs from names.json.",
+ "seasons": {
+  "kharif": {"hi": "खरीफ़ 2026-27", "en": "Kharif 2026-27", "source": "https://organiser.org/2026/05/14/353355/bharat/centre-raises-msp-for-14-kharif-crops-approves-hike-for-sunflower-cotton-and-pulses-ahead-of-2026-27-season/"},
+  "rabi": {"hi": "रबी 2027-28", "en": "Rabi 2027-28", "source": "https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/"}
+ },
+ "crops": {
+  "dhan":       {"season": "kharif", "msp": 2441, "note_hi": "साधारण", "note_en": "Common"},
+  "dhan-barik": {"season": "kharif", "msp": 2461, "note_hi": "ग्रेड ए", "note_en": "Grade A"},
+  "jowar":      {"season": "kharif", "msp": 4023, "note_hi": "हाइब्रिड (मालदांडी ₹4,073)", "note_en": "Hybrid (Maldandi ₹4,073)"},
+  "bajra":      {"season": "kharif", "msp": 2900},
+  "ragi":       {"season": "kharif", "msp": 5205},
+  "makka":      {"season": "kharif", "msp": 2410},
+  "arhar":      {"season": "kharif", "msp": 8450},
+  "moong":      {"season": "kharif", "msp": 8780},
+  "urad":       {"season": "kharif", "msp": 8200},
+  "moongfali":  {"season": "kharif", "msp": 7517},
+  "surajmukhi": {"season": "kharif", "msp": 8343},
+  "soyabean":   {"season": "kharif", "msp": 5708, "note_hi": "पीला", "note_en": "Yellow"},
+  "til":        {"season": "kharif", "msp": 10346},
+  "ramtil":     {"season": "kharif", "msp": 10052},
+  "kapas":      {"season": "kharif", "msp": 8267, "note_hi": "मध्यम रेशा (लंबा रेशा ₹8,667)", "note_en": "Medium staple (long staple ₹8,667)"},
+  "gehun":      {"season": "rabi", "msp": 2610},
+  "jau":        {"season": "rabi", "msp": 2286},
+  "chana":      {"season": "rabi", "msp": 5958},
+  "masoor":     {"season": "rabi", "msp": 7390},
+  "sarson":     {"season": "rabi", "msp": 6613, "note_hi": "सरसों / तोरिया", "note_en": "Rapeseed & mustard"},
+  "kusum":      {"season": "rabi", "msp": 7215}
+ }
+}

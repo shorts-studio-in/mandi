@@ -91,3 +91,15 @@ td a{font-weight:600}
  th,td{padding:8px 6px}
  .c-max,.c-trend{display:none}
 }
+/* MSP comparison: a strip that sets today's mandi average against the government floor */
+.msp{border:1px solid var(--line);border-left:6px solid var(--mus);background:var(--panel);border-radius:10px;padding:14px 16px;margin:18px 0 4px}
+.msp .ml{font-size:14px;color:var(--mute)}
+.msp .mv{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin-top:2px}
+.msp .mv b{font-size:26px;font-family:Teko,Mukta,sans-serif;font-weight:600;letter-spacing:.01em}
+.msp .gap{font-weight:700}
+.msp .gap.up{color:var(--up)}.msp .gap.dn{color:var(--dn)}
+.msp .scale{position:relative;height:10px;border-radius:5px;background:var(--line);margin:12px 0 4px}
+.msp .scale i{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px}
+.msp .scale .f{background:var(--mus)}.msp .scale .t{background:var(--ink)}
+.msp small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.c-msp .gap{font-weight:700}.c-msp .gap.up{color:var(--up)}.c-msp .gap.dn{color:var(--dn)}
