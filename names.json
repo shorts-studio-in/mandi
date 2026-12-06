@@ -1,168 +1,965 @@
 {
-  "crops": {
-    "Wheat": ["गेहूं", "gehun"],
-    "Mustard": ["सरसों", "sarson"],
-    "Soyabean": ["सोयाबीन", "soyabean"],
-    "Bengal Gram(Gram)(Whole)": ["चना", "chana"],
-    "Kabuli Chana(Chickpeas-White)": ["काबुली चना", "kabuli-chana"],
-    "Black Gram(Urd Beans)(Whole)": ["उड़द", "urad"],
-    "Green Gram(Moong)(Whole)": ["मूंग", "moong"],
-    "Arhar(Tur/Red Gram)(Whole)": ["अरहर (तुअर)", "arhar"],
-    "Lentil(Masur)(Whole)": ["मसूर", "masoor"],
-    "Moath Dal": ["मोठ", "moth"],
-    "Kulthi(Horse Gram)": ["कुलथी", "kulthi"],
-    "Lak(Teora)": ["तिवड़ा", "tiwda"],
-    "Peas(Dry)": ["सूखी मटर", "sukhi-matar"],
-    "Field Pea": ["मटर (खेत)", "matar-khet"],
-    "Maize": ["मक्का", "makka"],
-    "Bajra(Pearl Millet/Cumbu)": ["बाजरा", "bajra"],
-    "Jowar(Sorghum)": ["ज्वार", "jowar"],
-    "Barley(Jau)": ["जौ", "jau"],
-    "Paddy(Dhan)(Common)": ["धान", "dhan"],
-    "Paddy(Basmati)": ["धान (बासमती)", "dhan-basmati"],
-    "Paddy(Dhan)(Basmati)": ["धान (बासमती)", "dhan-basmati"],
-    "Rice": ["चावल", "chawal"],
-    "Ragi (Finger Millet)": ["रागी", "ragi"],
-    "Groundnut": ["मूंगफली", "moongfali"],
-    "Groundnut pods (raw)": ["मूंगफली (कच्ची फली)", "moongfali-kachchi"],
-    "Sesamum(Sesame,Gingelly,Til)": ["तिल", "til"],
-    "Castor Seed": ["अरंडी", "arandi"],
-    "Linseed": ["अलसी", "alsi"],
-    "Taramira": ["तारामीरा", "taramira"],
-    "Sunflower": ["सूरजमुखी", "surajmukhi"],
-    "Safflower": ["कुसुम", "kusum"],
-    "Niger Seed (Ramtil)": ["रामतिल", "ramtil"],
-    "Toria": ["तोरिया", "toriya"],
-    "Cotton": ["कपास", "kapas"],
-    "Guar": ["ग्वार", "guar"],
-    "Guar Seed(Cluster Beans Seed)": ["ग्वार बीज", "guar-beej"],
-    "Cummin Seed(Jeera)": ["जीरा", "jeera"],
-    "Corriander seed": ["धनिया", "dhaniya"],
-    "Methi Seeds": ["मेथी दाना", "methi-dana"],
-    "Ajwan": ["अजवाइन", "ajwain"],
-    "Fennel": ["सौंफ", "saunf"],
-    "Soanf": ["सौंफ", "saunf"],
-    "Isabgul (Psyllium)": ["ईसबगोल", "isabgol"],
-    "Dry Chillies": ["सूखी लाल मिर्च", "lal-mirch"],
-    "Turmeric": ["हल्दी", "haldi"],
-    "Turmeric (raw)": ["कच्ची हल्दी", "kachchi-haldi"],
-    "Mahedi": ["मेहंदी", "mehndi"],
-    "Gur(Jaggery)": ["गुड़", "gud"],
-    "Sugar": ["चीनी", "chini"],
-    "Garlic": ["लहसुन", "lahsun"],
-    "Onion": ["प्याज़", "pyaz"],
-    "Potato": ["आलू", "aalu"],
-    "Tomato": ["टमाटर", "tamatar"],
-    "Ginger(Green)": ["अदरक", "adrak"],
-    "Green Chilli": ["हरी मिर्च", "hari-mirch"],
-    "Cauliflower": ["फूलगोभी", "phoolgobhi"],
-    "Cabbage": ["पत्तागोभी", "pattagobhi"],
-    "Brinjal": ["बैंगन", "baingan"],
-    "Bhindi(Ladies Finger)": ["भिंडी", "bhindi"],
-    "Bottle gourd": ["लौकी", "lauki"],
-    "Bitter gourd": ["करेला", "karela"],
-    "Pumpkin": ["कद्दू", "kaddu"],
-    "Carrot": ["गाजर", "gajar"],
-    "Raddish": ["मूली", "mooli"],
-    "Spinach": ["पालक", "palak"],
-    "Peas Wet": ["हरी मटर", "hari-matar"],
-    "Green Peas": ["हरी मटर", "hari-matar"],
-    "Cucumbar(Kheera)": ["खीरा", "kheera"],
-    "Capsicum": ["शिमला मिर्च", "shimla-mirch"],
-    "Lemon": ["नींबू", "nimbu"],
-    "Coriander(Leaves)": ["हरा धनिया", "hara-dhaniya"],
-    "Methi(Leaves)": ["मेथी (पत्ते)", "methi-patte"],
-    "Mint(Pudina)": ["पुदीना", "pudina"],
-    "Sweet Potato": ["शकरकंद", "shakarkand"],
-    "Colacasia": ["अरबी", "arbi"],
-    "Ridgeguard(Tori)": ["तोरई", "torai"],
-    "Sponge gourd": ["गिलकी", "gilki"],
-    "Round gourd": ["टिंडा", "tinda"],
-    "Tinda": ["टिंडा", "tinda"],
-    "Little gourd (Kundru)": ["कुंदरू", "kundru"],
-    "Pointed gourd (Parval)": ["परवल", "parwal"],
-    "Cluster beans": ["ग्वार फली", "guar-phali"],
-    "French Beans (Frasbean)": ["फ्रेंच बीन्स", "french-beans"],
-    "Beans": ["बीन्स", "beans"],
-    "Indian Beans (Seam)": ["सेम", "sem"],
-    "Beetroot": ["चुकंदर", "chukandar"],
-    "Drumstick": ["सहजन", "sahjan"],
-    "Ashgourd": ["पेठा", "petha"],
-    "Elephant Yam (Suran)": ["सूरन (जिमीकंद)", "suran"],
-    "Mashrooms": ["मशरूम", "mushroom"],
-    "Knool Khol": ["गांठ गोभी", "ganth-gobhi"],
-    "Banana": ["केला", "kela"],
-    "Banana - Green": ["कच्चा केला", "kachcha-kela"],
-    "Apple": ["सेब", "seb"],
-    "Pomegranate": ["अनार", "anar"],
-    "Papaya": ["पपीता", "papita"],
-    "Guava": ["अमरूद", "amrood"],
-    "Mango": ["आम", "aam"],
-    "Mango (Raw-Ripe)": ["आम", "aam"],
-    "Orange": ["संतरा", "santra"],
-    "Kinnow": ["किन्नू", "kinnu"],
-    "Mousambi(Sweet Lime)": ["मौसमी", "mausami"],
-    "Grapes": ["अंगूर", "angoor"],
-    "Water Melon": ["तरबूज़", "tarbooz"],
-    "Karbuja(Musk Melon)": ["ख़रबूज़ा", "kharbooja"],
-    "Pineapple": ["अनानास", "ananas"],
-    "Chikoos(Sapota)": ["चीकू", "chiku"],
-    "Amla(Nelli Kai)": ["आंवला", "amla"],
-    "Ber(Zizyphus/Borehannu)": ["बेर", "ber"],
-    "Pear(Marasebu)": ["नाशपाती", "nashpati"],
-    "Plum": ["आलूबुखारा", "aloobukhara"],
-    "Litchi": ["लीची", "lichi"],
-    "Custard Apple (Sharifa)": ["सीताफल (शरीफ़ा)", "sitaphal"],
-    "Jack Fruit": ["कटहल", "kathal"],
-    "Coconut": ["नारियल", "nariyal"],
-    "Coconut Seed": ["नारियल", "nariyal"],
-    "Copra": ["खोपरा", "khopra"],
-    "Arecanut(Betelnut/Supari)": ["सुपारी", "supari"],
-    "Black pepper": ["काली मिर्च", "kali-mirch"],
-    "Cardamoms": ["इलायची", "elaichi"],
-    "Ghee": ["घी", "ghee"],
-    "Tobacco": ["तंबाकू", "tambaku"],
-    "Wool": ["ऊन", "oon"],
-    "Rajgir": ["राजगिरा", "rajgira"],
-    "Arhar Dal(Tur Dal)": ["अरहर दाल", "arhar-dal"],
-    "Masur Dal": ["मसूर दाल", "masoor-dal"],
-    "Bengal Gram Dal (Chana Dal)": ["चना दाल", "chana-dal"],
-    "Green Gram Dal (Moong Dal)": ["मूंग दाल", "moong-dal"],
-    "Black Gram Dal (Urd Dal)": ["उड़द दाल", "urad-dal"],
-    "Wheat Atta": ["गेहूं आटा", "gehun-atta"],
-    "Bhindi": ["भिंडी", "bhindi"],
-    "Leafy Vegetable": ["हरी पत्तेदार सब्ज़ी", "patta-sabzi"],
-    "Chilly Capsicum": ["मिर्च", "mirch"]
-  },
-  "districts": {
-    "Ajmer": "अजमेर", "Alwar": "अलवर", "Banswara": "बांसवाड़ा", "Baran": "बारां", "Barmer": "बाड़मेर",
-    "Bharatpur": "भरतपुर", "Bhilwara": "भीलवाड़ा", "Bikaner": "बीकानेर", "Bundi": "बूंदी", "Chittorgarh": "चित्तौड़गढ़",
-    "Churu": "चूरू", "Dausa": "दौसा", "Deeg": "डीग", "Dholpur": "धौलपुर", "Dungarpur": "डूंगरपुर",
-    "Ganganagar": "श्रीगंगानगर", "Sri Ganganagar": "श्रीगंगानगर", "Hanumangarh": "हनुमानगढ़", "Jaipur": "जयपुर",
-    "Jaipur Rural": "जयपुर ग्रामीण", "Jaisalmer": "जैसलमेर", "Jalore": "जालोर", "Jhalawar": "झालावाड़", "Jhunjhunu": "झुंझुनूं",
-    "Jodhpur": "जोधपुर", "Jodhpur Rural": "जोधपुर ग्रामीण", "Karauli": "करौली", "Kota": "कोटा", "Nagaur": "नागौर",
-    "Pali": "पाली", "Pratapgarh": "प्रतापगढ़", "Rajsamand": "राजसमंद", "Sawai Madhopur": "सवाई माधोपुर",
-    "Swai Madhopur": "सवाई माधोपुर", "Sikar": "सीकर", "Sirohi": "सिरोही", "Tonk": "टोंक", "Udaipur": "उदयपुर",
-    "Balotra": "बालोतरा", "Beawar": "ब्यावर", "Didwana Kuchaman": "डीडवाना-कुचामन", "Kotputli Behror": "कोटपूतली-बहरोड़",
-    "Khairthal Tijara": "खैरथल-तिजारा", "Phalodi": "फलोदी", "Salumbar": "सलूंबर",
-    "Indore": "इंदौर", "Bhopal": "भोपाल", "Ujjain": "उज्जैन", "Mandsaur": "मंदसौर", "Neemuch": "नीमच", "Ratlam": "रतलाम",
-    "Dewas": "देवास", "Sehore": "सीहोर", "Vidisha": "विदिशा", "Guna": "गुना", "Shajapur": "शाजापुर", "Agar Malwa": "आगर मालवा",
-    "Rajgarh": "राजगढ़", "Gwalior": "ग्वालियर", "Morena": "मुरैना", "Bhind": "भिंड", "Sagar": "सागर", "Jabalpur": "जबलपुर",
-    "Hoshangabad": "होशंगाबाद", "Narmadapuram": "नर्मदापुरम", "Harda": "हरदा", "Khargone": "खरगोन", "Dhar": "धार",
-    "Lucknow": "लखनऊ", "Agra": "आगरा", "Kanpur": "कानपुर", "Varanasi": "वाराणसी", "Prayagraj": "प्रयागराज",
-    "Allahabad": "प्रयागराज", "Meerut": "मेरठ", "Bareilly": "बरेली", "Aligarh": "अलीगढ़", "Mathura": "मथुरा",
-    "Gorakhpur": "गोरखपुर", "Jhansi": "झांसी", "Moradabad": "मुरादाबाद", "Saharanpur": "सहारनपुर", "Hapur": "हापुड़",
-    "Karnal": "करनाल", "Hisar": "हिसार", "Sirsa": "सिरसा", "Rohtak": "रोहतक", "Kurukshetra": "कुरुक्षेत्र", "Ambala": "अंबाला",
-    "Panipat": "पानीपत", "Sonipat": "सोनीपत", "Bhiwani": "भिवानी", "Rewari": "रेवाड़ी", "Fatehabad": "फतेहाबाद",
-    "Ludhiana": "लुधियाना", "Amritsar": "अमृतसर", "Jalandhar": "जालंधर", "Patiala": "पटियाला", "Bathinda": "बठिंडा",
-    "Ahmedabad": "अहमदाबाद", "Rajkot": "राजकोट", "Surat": "सूरत", "Vadodara(Baroda)": "वडोदरा", "Junagarh": "जूनागढ़",
-    "Mehsana": "मेहसाणा", "Banaskanth": "बनासकांठा", "Amreli": "अमरेली", "Bhavnagar": "भावनगर", "Jamnagar": "जामनगर",
-    "Pune": "पुणे", "Nashik": "नासिक", "Nagpur": "नागपुर", "Mumbai": "मुंबई", "Aurangabad": "औरंगाबाद", "Latur": "लातूर",
-    "Amarawati": "अमरावती", "Akola": "अकोला", "Jalgaon": "जलगांव", "Ahmednagar": "अहमदनगर", "Solapur": "सोलापुर", "Kolhapur": "कोल्हापुर",
-    "Raipur": "रायपुर", "Durg": "दुर्ग", "Bilaspur": "बिलासपुर", "Rajnandgaon": "राजनांदगांव", "Delhi": "दिल्ली"
-  },
-  "markets": {
-    "Kota": "कोटा", "Ramganjmandi": "रामगंजमंडी", "Khatauli": "खातोली", "Samraniyan": "समरानियां", "Pugal Road Grain": "पूगल रोड अनाज मंडी",
-    "Gangapur City": "गंगापुर सिटी", "Bayana": "बयाना", "Sojat City": "सोजत सिटी", "Sikri": "सीकरी", "Todaraisingh": "टोडारायसिंह", "Bassi": "बस्सी"
-  }
+ "crops": {
+  "Wheat": [
+   "गेहूं",
+   "gehun"
+  ],
+  "Mustard": [
+   "सरसों",
+   "sarson"
+  ],
+  "Soyabean": [
+   "सोयाबीन",
+   "soyabean"
+  ],
+  "Bengal Gram(Gram)(Whole)": [
+   "चना",
+   "chana"
+  ],
+  "Kabuli Chana(Chickpeas-White)": [
+   "काबुली चना",
+   "kabuli-chana"
+  ],
+  "Black Gram(Urd Beans)(Whole)": [
+   "उड़द",
+   "urad"
+  ],
+  "Green Gram(Moong)(Whole)": [
+   "मूंग",
+   "moong"
+  ],
+  "Arhar(Tur/Red Gram)(Whole)": [
+   "अरहर (तुअर)",
+   "arhar"
+  ],
+  "Lentil(Masur)(Whole)": [
+   "मसूर",
+   "masoor"
+  ],
+  "Moath Dal": [
+   "मोठ",
+   "moth"
+  ],
+  "Kulthi(Horse Gram)": [
+   "कुलथी",
+   "kulthi"
+  ],
+  "Lak(Teora)": [
+   "तिवड़ा",
+   "tiwda"
+  ],
+  "Peas(Dry)": [
+   "सूखी मटर",
+   "sukhi-matar"
+  ],
+  "Field Pea": [
+   "मटर (खेत)",
+   "matar-khet"
+  ],
+  "Maize": [
+   "मक्का",
+   "makka"
+  ],
+  "Bajra(Pearl Millet/Cumbu)": [
+   "बाजरा",
+   "bajra"
+  ],
+  "Jowar(Sorghum)": [
+   "ज्वार",
+   "jowar"
+  ],
+  "Barley(Jau)": [
+   "जौ",
+   "jau"
+  ],
+  "Paddy(Dhan)(Common)": [
+   "धान",
+   "dhan"
+  ],
+  "Paddy(Basmati)": [
+   "धान (बासमती)",
+   "dhan-basmati"
+  ],
+  "Paddy(Dhan)(Basmati)": [
+   "धान (बासमती)",
+   "dhan-basmati"
+  ],
+  "Rice": [
+   "चावल",
+   "chawal"
+  ],
+  "Ragi (Finger Millet)": [
+   "रागी",
+   "ragi"
+  ],
+  "Groundnut": [
+   "मूंगफली",
+   "moongfali"
+  ],
+  "Groundnut pods (raw)": [
+   "मूंगफली (कच्ची फली)",
+   "moongfali-kachchi"
+  ],
+  "Sesamum(Sesame,Gingelly,Til)": [
+   "तिल",
+   "til"
+  ],
+  "Castor Seed": [
+   "अरंडी",
+   "arandi"
+  ],
+  "Linseed": [
+   "अलसी",
+   "alsi"
+  ],
+  "Taramira": [
+   "तारामीरा",
+   "taramira"
+  ],
+  "Sunflower": [
+   "सूरजमुखी",
+   "surajmukhi"
+  ],
+  "Safflower": [
+   "कुसुम",
+   "kusum"
+  ],
+  "Niger Seed (Ramtil)": [
+   "रामतिल",
+   "ramtil"
+  ],
+  "Toria": [
+   "तोरिया",
+   "toriya"
+  ],
+  "Cotton": [
+   "कपास",
+   "kapas"
+  ],
+  "Guar": [
+   "ग्वार",
+   "guar"
+  ],
+  "Guar Seed(Cluster Beans Seed)": [
+   "ग्वार बीज",
+   "guar-beej"
+  ],
+  "Cummin Seed(Jeera)": [
+   "जीरा",
+   "jeera"
+  ],
+  "Corriander seed": [
+   "धनिया",
+   "dhaniya"
+  ],
+  "Methi Seeds": [
+   "मेथी दाना",
+   "methi-dana"
+  ],
+  "Ajwan": [
+   "अजवाइन",
+   "ajwain"
+  ],
+  "Fennel": [
+   "सौंफ",
+   "saunf"
+  ],
+  "Soanf": [
+   "सौंफ",
+   "saunf"
+  ],
+  "Isabgul (Psyllium)": [
+   "ईसबगोल",
+   "isabgol"
+  ],
+  "Dry Chillies": [
+   "सूखी लाल मिर्च",
+   "lal-mirch"
+  ],
+  "Turmeric": [
+   "हल्दी",
+   "haldi"
+  ],
+  "Turmeric (raw)": [
+   "कच्ची हल्दी",
+   "kachchi-haldi"
+  ],
+  "Mahedi": [
+   "मेहंदी",
+   "mehndi"
+  ],
+  "Gur(Jaggery)": [
+   "गुड़",
+   "gud"
+  ],
+  "Sugar": [
+   "चीनी",
+   "chini"
+  ],
+  "Garlic": [
+   "लहसुन",
+   "lahsun"
+  ],
+  "Onion": [
+   "प्याज़",
+   "pyaz"
+  ],
+  "Potato": [
+   "आलू",
+   "aalu"
+  ],
+  "Tomato": [
+   "टमाटर",
+   "tamatar"
+  ],
+  "Ginger(Green)": [
+   "अदरक",
+   "adrak"
+  ],
+  "Green Chilli": [
+   "हरी मिर्च",
+   "hari-mirch"
+  ],
+  "Cauliflower": [
+   "फूलगोभी",
+   "phoolgobhi"
+  ],
+  "Cabbage": [
+   "पत्तागोभी",
+   "pattagobhi"
+  ],
+  "Brinjal": [
+   "बैंगन",
+   "baingan"
+  ],
+  "Bhindi(Ladies Finger)": [
+   "भिंडी",
+   "bhindi"
+  ],
+  "Bottle gourd": [
+   "लौकी",
+   "lauki"
+  ],
+  "Bitter gourd": [
+   "करेला",
+   "karela"
+  ],
+  "Pumpkin": [
+   "कद्दू",
+   "kaddu"
+  ],
+  "Carrot": [
+   "गाजर",
+   "gajar"
+  ],
+  "Raddish": [
+   "मूली",
+   "mooli"
+  ],
+  "Spinach": [
+   "पालक",
+   "palak"
+  ],
+  "Peas Wet": [
+   "हरी मटर",
+   "hari-matar"
+  ],
+  "Green Peas": [
+   "हरी मटर",
+   "hari-matar"
+  ],
+  "Cucumbar(Kheera)": [
+   "खीरा",
+   "kheera"
+  ],
+  "Capsicum": [
+   "शिमला मिर्च",
+   "shimla-mirch"
+  ],
+  "Lemon": [
+   "नींबू",
+   "nimbu"
+  ],
+  "Coriander(Leaves)": [
+   "हरा धनिया",
+   "hara-dhaniya"
+  ],
+  "Methi(Leaves)": [
+   "मेथी (पत्ते)",
+   "methi-patte"
+  ],
+  "Mint(Pudina)": [
+   "पुदीना",
+   "pudina"
+  ],
+  "Sweet Potato": [
+   "शकरकंद",
+   "shakarkand"
+  ],
+  "Colacasia": [
+   "अरबी",
+   "arbi"
+  ],
+  "Ridgeguard(Tori)": [
+   "तोरई",
+   "torai"
+  ],
+  "Sponge gourd": [
+   "गिलकी",
+   "gilki"
+  ],
+  "Round gourd": [
+   "टिंडा",
+   "tinda"
+  ],
+  "Tinda": [
+   "टिंडा",
+   "tinda"
+  ],
+  "Little gourd (Kundru)": [
+   "कुंदरू",
+   "kundru"
+  ],
+  "Pointed gourd (Parval)": [
+   "परवल",
+   "parwal"
+  ],
+  "Cluster beans": [
+   "ग्वार फली",
+   "guar-phali"
+  ],
+  "French Beans (Frasbean)": [
+   "फ्रेंच बीन्स",
+   "french-beans"
+  ],
+  "Beans": [
+   "बीन्स",
+   "beans"
+  ],
+  "Indian Beans (Seam)": [
+   "सेम",
+   "sem"
+  ],
+  "Beetroot": [
+   "चुकंदर",
+   "chukandar"
+  ],
+  "Drumstick": [
+   "सहजन",
+   "sahjan"
+  ],
+  "Ashgourd": [
+   "पेठा",
+   "petha"
+  ],
+  "Elephant Yam (Suran)": [
+   "सूरन (जिमीकंद)",
+   "suran"
+  ],
+  "Mashrooms": [
+   "मशरूम",
+   "mushroom"
+  ],
+  "Knool Khol": [
+   "गांठ गोभी",
+   "ganth-gobhi"
+  ],
+  "Banana": [
+   "केला",
+   "kela"
+  ],
+  "Banana - Green": [
+   "कच्चा केला",
+   "kachcha-kela"
+  ],
+  "Apple": [
+   "सेब",
+   "seb"
+  ],
+  "Pomegranate": [
+   "अनार",
+   "anar"
+  ],
+  "Papaya": [
+   "पपीता",
+   "papita"
+  ],
+  "Guava": [
+   "अमरूद",
+   "amrood"
+  ],
+  "Mango": [
+   "आम",
+   "aam"
+  ],
+  "Mango (Raw-Ripe)": [
+   "आम",
+   "aam"
+  ],
+  "Orange": [
+   "संतरा",
+   "santra"
+  ],
+  "Kinnow": [
+   "किन्नू",
+   "kinnu"
+  ],
+  "Mousambi(Sweet Lime)": [
+   "मौसमी",
+   "mausami"
+  ],
+  "Grapes": [
+   "अंगूर",
+   "angoor"
+  ],
+  "Water Melon": [
+   "तरबूज़",
+   "tarbooz"
+  ],
+  "Karbuja(Musk Melon)": [
+   "ख़रबूज़ा",
+   "kharbooja"
+  ],
+  "Pineapple": [
+   "अनानास",
+   "ananas"
+  ],
+  "Chikoos(Sapota)": [
+   "चीकू",
+   "chiku"
+  ],
+  "Amla(Nelli Kai)": [
+   "आंवला",
+   "amla"
+  ],
+  "Ber(Zizyphus/Borehannu)": [
+   "बेर",
+   "ber"
+  ],
+  "Pear(Marasebu)": [
+   "नाशपाती",
+   "nashpati"
+  ],
+  "Plum": [
+   "आलूबुखारा",
+   "aloobukhara"
+  ],
+  "Litchi": [
+   "लीची",
+   "lichi"
+  ],
+  "Custard Apple (Sharifa)": [
+   "सीताफल (शरीफ़ा)",
+   "sitaphal"
+  ],
+  "Jack Fruit": [
+   "कटहल",
+   "kathal"
+  ],
+  "Coconut": [
+   "नारियल",
+   "nariyal"
+  ],
+  "Coconut Seed": [
+   "नारियल",
+   "nariyal"
+  ],
+  "Copra": [
+   "खोपरा",
+   "khopra"
+  ],
+  "Arecanut(Betelnut/Supari)": [
+   "सुपारी",
+   "supari"
+  ],
+  "Black pepper": [
+   "काली मिर्च",
+   "kali-mirch"
+  ],
+  "Cardamoms": [
+   "इलायची",
+   "elaichi"
+  ],
+  "Ghee": [
+   "घी",
+   "ghee"
+  ],
+  "Tobacco": [
+   "तंबाकू",
+   "tambaku"
+  ],
+  "Wool": [
+   "ऊन",
+   "oon"
+  ],
+  "Rajgir": [
+   "राजगिरा",
+   "rajgira"
+  ],
+  "Arhar Dal(Tur Dal)": [
+   "अरहर दाल",
+   "arhar-dal"
+  ],
+  "Masur Dal": [
+   "मसूर दाल",
+   "masoor-dal"
+  ],
+  "Bengal Gram Dal (Chana Dal)": [
+   "चना दाल",
+   "chana-dal"
+  ],
+  "Green Gram Dal (Moong Dal)": [
+   "मूंग दाल",
+   "moong-dal"
+  ],
+  "Black Gram Dal (Urd Dal)": [
+   "उड़द दाल",
+   "urad-dal"
+  ],
+  "Wheat Atta": [
+   "गेहूं आटा",
+   "gehun-atta"
+  ],
+  "Bhindi": [
+   "भिंडी",
+   "bhindi"
+  ],
+  "Leafy Vegetable": [
+   "हरी पत्तेदार सब्ज़ी",
+   "patta-sabzi"
+  ],
+  "Chilly Capsicum": [
+   "मिर्च",
+   "mirch"
+  ],
+  "Amaranthus": [
+   "चौलाई",
+   "chaulai"
+  ],
+  "Amranthas Red": [
+   "लाल चौलाई",
+   "lal-chaulai"
+  ],
+  "Baby Corn": [
+   "बेबी कॉर्न",
+   "baby-corn"
+  ],
+  "Betal Leaves": [
+   "पान के पत्ते",
+   "paan"
+  ],
+  "Black Gram Dal(Urd Dal)": [
+   "उड़द दाल",
+   "urad-dal"
+  ],
+  "Broken Rice": [
+   "टूटा चावल",
+   "tuta-chawal"
+  ],
+  "Cashewnuts": [
+   "काजू",
+   "kaju"
+  ],
+  "Chili Red": [
+   "लाल मिर्च",
+   "lal-mirch"
+  ],
+  "Chow Chow": [
+   "चाउ चाउ (चायोट)",
+   "chow-chow"
+  ],
+  "Cow": [
+   "गाय",
+   "gaay"
+  ],
+  "Cowpea(Lobia/Karamani)": [
+   "लोबिया",
+   "lobia"
+  ],
+  "Cowpea(Veg)": [
+   "लोबिया फली",
+   "lobia-phali"
+  ],
+  "Custard Apple(Sharifa)": [
+   "शरीफ़ा",
+   "sharifa"
+  ],
+  "Elephant Yam(Suran)/Amorphophallus": [
+   "सूरन (जिमीकंद)",
+   "suran"
+  ],
+  "Field Bean(Anumulu)": [
+   "सेम (अनुमुलु)",
+   "sem-anumulu"
+  ],
+  "Fig(Anjura/Anjeer)": [
+   "अंजीर",
+   "anjeer"
+  ],
+  "Firewood": [
+   "जलाऊ लकड़ी",
+   "jalau-lakdi"
+  ],
+  "Fish": [
+   "मछली",
+   "machhli"
+  ],
+  "Foxtail Millet(Navane)": [
+   "कंगनी (फॉक्सटेल मिलेट)",
+   "kangni"
+  ],
+  "French Beans(Frasbean)": [
+   "फ्रेंच बीन्स",
+   "french-beans"
+  ],
+  "Ginger(Dry)": [
+   "सोंठ (सूखी अदरक)",
+   "sonth"
+  ],
+  "Green Avare(W)": [
+   "हरी सेम (अवरे)",
+   "avare"
+  ],
+  "Ground Nut Seed": [
+   "मूंगफली दाना",
+   "moongfali-dana"
+  ],
+  "Groundnut pods(raw)": [
+   "मूंगफली (कच्ची फली)",
+   "moongfali-kachchi"
+  ],
+  "Indian Beans(Seam)": [
+   "सेम",
+   "sem"
+  ],
+  "Jack Fruit(Ripe)": [
+   "कटहल (पका)",
+   "kathal-paka"
+  ],
+  "Jamun(Narale Hannu)": [
+   "जामुन",
+   "jamun"
+  ],
+  "Jasmine": [
+   "चमेली (मोगरा)",
+   "chameli"
+  ],
+  "Kakada": [
+   "काकड़ा (चमेली)",
+   "kakada"
+  ],
+  "Kodo Millet(Varagu)": [
+   "कोदो",
+   "kodo"
+  ],
+  "Ladies Finger": [
+   "भिंडी",
+   "bhindi"
+  ],
+  "Lime": [
+   "नीबू",
+   "neebu"
+  ],
+  "Little gourd(Kundru)": [
+   "कुंदरू",
+   "kundru"
+  ],
+  "Mango(Raw-Ripe)": [
+   "आम",
+   "aam"
+  ],
+  "Marigold(Calcutta)": [
+   "गेंदा",
+   "genda"
+  ],
+  "Mushroom": [
+   "मशरूम",
+   "mushroom"
+  ],
+  "Onion Green": [
+   "हरा प्याज़",
+   "hara-pyaz"
+  ],
+  "Other green and fresh vegetables": [
+   "अन्य हरी सब्ज़ियाँ",
+   "anya-sabziyan"
+  ],
+  "Paddy(Common)": [
+   "धान",
+   "dhan"
+  ],
+  "Paddy(Fine/Superfine/Grade A)": [
+   "धान (बारीक / ग्रेड ए)",
+   "dhan-barik"
+  ],
+  "Papaya(Raw)": [
+   "कच्चा पपीता",
+   "kachcha-papita"
+  ],
+  "Pea Pod/Pea Cod/हरी मटर": [
+   "हरी मटर",
+   "hari-matar"
+  ],
+  "Pointed gourd(Parval)": [
+   "परवल",
+   "parwal"
+  ],
+  "Prawn": [
+   "झींगा",
+   "jhinga"
+  ],
+  "Rab/Liquid Jaggery/Molasses": [
+   "राब (गुड़ का शीरा)",
+   "raab"
+  ],
+  "Ragi(Finger Millet)": [
+   "रागी",
+   "ragi"
+  ],
+  "Rayee": [
+   "राई",
+   "rai"
+  ],
+  "Red gram/Arhar/Tur(whole)": [
+   "अरहर (तुअर)",
+   "arhar"
+  ],
+  "Rose(Local)": [
+   "गुलाब",
+   "gulab"
+  ],
+  "Seemebadnekai": [
+   "चाउ चाउ (सीमेबदनेकाई)",
+   "chow-chow"
+  ],
+  "Seetapal": [
+   "शरीफ़ा (सीताफल)",
+   "sharifa"
+  ],
+  "Snakeguard": [
+   "चिचिंडा",
+   "chichinda"
+  ],
+  "Squash(Chappal Kadoo)": [
+   "चप्पन कद्दू",
+   "chappan-kaddu"
+  ],
+  "Sugarcane": [
+   "गन्ना",
+   "ganna"
+  ],
+  "Sunflower/Sunflower Seed": [
+   "सूरजमुखी",
+   "surajmukhi"
+  ],
+  "Sweet Corn": [
+   "स्वीट कॉर्न",
+   "sweet-corn"
+  ],
+  "Sweet Pumpkin": [
+   "मीठा कद्दू",
+   "meetha-kaddu"
+  ],
+  "Sweet Saag": [
+   "मीठा साग",
+   "meetha-saag"
+  ],
+  "Tamarind Fruit": [
+   "इमली",
+   "imli"
+  ],
+  "Tapioca": [
+   "टैपिओका (साबूदाना कंद)",
+   "tapioca"
+  ],
+  "Taro (Arvi) Stem": [
+   "अरबी का डंठल",
+   "arbi-danthal"
+  ],
+  "Tender Coconut": [
+   "कच्चा नारियल",
+   "kachcha-nariyal"
+  ],
+  "Thogrikai": [
+   "थोगरीकाई (हरी अरहर फली)",
+   "thogrikai"
+  ],
+  "Thondekai": [
+   "कुंदरू (थोंडेकाई)",
+   "kundru"
+  ],
+  "Tube Flower": [
+   "रजनीगंधा",
+   "rajnigandha"
+  ],
+  "Tube Rose(Loose)": [
+   "रजनीगंधा (खुला)",
+   "rajnigandha-khula"
+  ],
+  "Turmeric(raw)": [
+   "कच्ची हल्दी",
+   "kachchi-haldi"
+  ],
+  "Turnip": [
+   "शलजम",
+   "shalgam"
+  ],
+  "Wild Cucumber": [
+   "जंगली खीरा",
+   "jangli-kheera"
+  ],
+  "Wood": [
+   "लकड़ी",
+   "lakdi"
+  ],
+  "Yam(Ratalu)": [
+   "रतालू",
+   "ratalu"
+  ],
+  "dhawai flowers": [
+   "धावई के फूल",
+   "dhawai-phool"
+  ]
+ },
+ "districts": {
+  "Ajmer": "अजमेर",
+  "Alwar": "अलवर",
+  "Banswara": "बांसवाड़ा",
+  "Baran": "बारां",
+  "Barmer": "बाड़मेर",
+  "Bharatpur": "भरतपुर",
+  "Bhilwara": "भीलवाड़ा",
+  "Bikaner": "बीकानेर",
+  "Bundi": "बूंदी",
+  "Chittorgarh": "चित्तौड़गढ़",
+  "Churu": "चूरू",
+  "Dausa": "दौसा",
+  "Deeg": "डीग",
+  "Dholpur": "धौलपुर",
+  "Dungarpur": "डूंगरपुर",
+  "Ganganagar": "श्रीगंगानगर",
+  "Sri Ganganagar": "श्रीगंगानगर",
+  "Hanumangarh": "हनुमानगढ़",
+  "Jaipur": "जयपुर",
+  "Jaipur Rural": "जयपुर ग्रामीण",
+  "Jaisalmer": "जैसलमेर",
+  "Jalore": "जालोर",
+  "Jhalawar": "झालावाड़",
+  "Jhunjhunu": "झुंझुनूं",
+  "Jodhpur": "जोधपुर",
+  "Jodhpur Rural": "जोधपुर ग्रामीण",
+  "Karauli": "करौली",
+  "Kota": "कोटा",
+  "Nagaur": "नागौर",
+  "Pali": "पाली",
+  "Pratapgarh": "प्रतापगढ़",
+  "Rajsamand": "राजसमंद",
+  "Sawai Madhopur": "सवाई माधोपुर",
+  "Swai Madhopur": "सवाई माधोपुर",
+  "Sikar": "सीकर",
+  "Sirohi": "सिरोही",
+  "Tonk": "टोंक",
+  "Udaipur": "उदयपुर",
+  "Balotra": "बालोतरा",
+  "Beawar": "ब्यावर",
+  "Didwana Kuchaman": "डीडवाना-कुचामन",
+  "Kotputli Behror": "कोटपूतली-बहरोड़",
+  "Khairthal Tijara": "खैरथल-तिजारा",
+  "Phalodi": "फलोदी",
+  "Salumbar": "सलूंबर",
+  "Indore": "इंदौर",
+  "Bhopal": "भोपाल",
+  "Ujjain": "उज्जैन",
+  "Mandsaur": "मंदसौर",
+  "Neemuch": "नीमच",
+  "Ratlam": "रतलाम",
+  "Dewas": "देवास",
+  "Sehore": "सीहोर",
+  "Vidisha": "विदिशा",
+  "Guna": "गुना",
+  "Shajapur": "शाजापुर",
+  "Agar Malwa": "आगर मालवा",
+  "Rajgarh": "राजगढ़",
+  "Gwalior": "ग्वालियर",
+  "Morena": "मुरैना",
+  "Bhind": "भिंड",
+  "Sagar": "सागर",
+  "Jabalpur": "जबलपुर",
+  "Hoshangabad": "होशंगाबाद",
+  "Narmadapuram": "नर्मदापुरम",
+  "Harda": "हरदा",
+  "Khargone": "खरगोन",
+  "Dhar": "धार",
+  "Lucknow": "लखनऊ",
+  "Agra": "आगरा",
+  "Kanpur": "कानपुर",
+  "Varanasi": "वाराणसी",
+  "Prayagraj": "प्रयागराज",
+  "Allahabad": "प्रयागराज",
+  "Meerut": "मेरठ",
+  "Bareilly": "बरेली",
+  "Aligarh": "अलीगढ़",
+  "Mathura": "मथुरा",
+  "Gorakhpur": "गोरखपुर",
+  "Jhansi": "झांसी",
+  "Moradabad": "मुरादाबाद",
+  "Saharanpur": "सहारनपुर",
+  "Hapur": "हापुड़",
+  "Karnal": "करनाल",
+  "Hisar": "हिसार",
+  "Sirsa": "सिरसा",
+  "Rohtak": "रोहतक",
+  "Kurukshetra": "कुरुक्षेत्र",
+  "Ambala": "अंबाला",
+  "Panipat": "पानीपत",
+  "Sonipat": "सोनीपत",
+  "Bhiwani": "भिवानी",
+  "Rewari": "रेवाड़ी",
+  "Fatehabad": "फतेहाबाद",
+  "Ludhiana": "लुधियाना",
+  "Amritsar": "अमृतसर",
+  "Jalandhar": "जालंधर",
+  "Patiala": "पटियाला",
+  "Bathinda": "बठिंडा",
+  "Ahmedabad": "अहमदाबाद",
+  "Rajkot": "राजकोट",
+  "Surat": "सूरत",
+  "Vadodara(Baroda)": "वडोदरा",
+  "Junagarh": "जूनागढ़",
+  "Mehsana": "मेहसाणा",
+  "Banaskanth": "बनासकांठा",
+  "Amreli": "अमरेली",
+  "Bhavnagar": "भावनगर",
+  "Jamnagar": "जामनगर",
+  "Pune": "पुणे",
+  "Nashik": "नासिक",
+  "Nagpur": "नागपुर",
+  "Mumbai": "मुंबई",
+  "Aurangabad": "औरंगाबाद",
+  "Latur": "लातूर",
+  "Amarawati": "अमरावती",
+  "Akola": "अकोला",
+  "Jalgaon": "जलगांव",
+  "Ahmednagar": "अहमदनगर",
+  "Solapur": "सोलापुर",
+  "Kolhapur": "कोल्हापुर",
+  "Raipur": "रायपुर",
+  "Durg": "दुर्ग",
+  "Bilaspur": "बिलासपुर",
+  "Rajnandgaon": "राजनांदगांव",
+  "Delhi": "दिल्ली"
+ },
+ "markets": {
+  "Kota": "कोटा",
+  "Ramganjmandi": "रामगंजमंडी",
+  "Khatauli": "खातोली",
+  "Samraniyan": "समरानियां",
+  "Pugal Road Grain": "पूगल रोड अनाज मंडी",
+  "Gangapur City": "गंगापुर सिटी",
+  "Bayana": "बयाना",
+  "Sojat City": "सोजत सिटी",
+  "Sikri": "सीकरी",
+  "Todaraisingh": "टोडारायसिंह",
+  "Bassi": "बस्सी"
+ }
 }

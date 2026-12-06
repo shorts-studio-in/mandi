@@ -14,6 +14,6 @@ Daily mandi prices in simple Hindi, from the Government of India's Agmarknet dat
 
 ## Files
 - `fetch.py`: API → `data/latest.json` + `data/days/YYYY-MM-DD.json` rows `[state, district, market, commodity, variety, grade, min, max, modal]`. Refuses to save if fewer than 1,500 rows came back; skips impossible rows.
-- `build.py`: pages for home, state, district (where-to-sell comparison), mandi (change + trend), crop, crop-in-state; sitemap.
+- `build.py`: every page in Hindi (root) and English (/en/): home, state, district (where-to-sell comparison), mandi (change + trend), crop, crop-in-state; sitemap.
 - `names.json`: Hindi names for crops, districts, markets. Anything missing is listed in `unmapped.json` after each build, shown in English until added.
 - `test/check.py`: builds from a synthetic multi-day fixture (never published) and checks trend, stale labels and prices.

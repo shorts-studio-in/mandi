@@ -6,20 +6,192 @@
   "goatcounter": "",
   "whatsapp": "",
   "states": {
-    "Rajasthan": ["राजस्थान", "rajasthan"],
-    "Madhya Pradesh": ["मध्य प्रदेश", "madhya-pradesh"],
-    "Uttar Pradesh": ["उत्तर प्रदेश", "uttar-pradesh"],
-    "Haryana": ["हरियाणा", "haryana"],
-    "Punjab": ["पंजाब", "punjab"],
-    "Gujarat": ["गुजरात", "gujarat"],
-    "Maharashtra": ["महाराष्ट्र", "maharashtra"],
-    "Chattisgarh": ["छत्तीसगढ़", "chhattisgarh"],
-    "Chhattisgarh": ["छत्तीसगढ़", "chhattisgarh"],
-    "NCT of Delhi": ["दिल्ली", "delhi"],
-    "Delhi": ["दिल्ली", "delhi"],
-    "Uttarakhand": ["उत्तराखंड", "uttarakhand"],
-    "Himachal Pradesh": ["हिमाचल प्रदेश", "himachal-pradesh"],
-    "Bihar": ["बिहार", "bihar"],
-    "Jharkhand": ["झारखंड", "jharkhand"]
-  }
+    "Rajasthan": [
+      "राजस्थान",
+      "rajasthan",
+      "Rajasthan"
+    ],
+    "Madhya Pradesh": [
+      "मध्य प्रदेश",
+      "madhya-pradesh",
+      "Madhya Pradesh"
+    ],
+    "Uttar Pradesh": [
+      "उत्तर प्रदेश",
+      "uttar-pradesh",
+      "Uttar Pradesh"
+    ],
+    "Haryana": [
+      "हरियाणा",
+      "haryana",
+      "Haryana"
+    ],
+    "Punjab": [
+      "पंजाब",
+      "punjab",
+      "Punjab"
+    ],
+    "Gujarat": [
+      "गुजरात",
+      "gujarat",
+      "Gujarat"
+    ],
+    "Maharashtra": [
+      "महाराष्ट्र",
+      "maharashtra",
+      "Maharashtra"
+    ],
+    "Chattisgarh": [
+      "छत्तीसगढ़",
+      "chhattisgarh",
+      "Chhattisgarh"
+    ],
+    "Chhattisgarh": [
+      "छत्तीसगढ़",
+      "chhattisgarh",
+      "Chhattisgarh"
+    ],
+    "NCT of Delhi": [
+      "दिल्ली",
+      "delhi",
+      "Delhi"
+    ],
+    "Delhi": [
+      "दिल्ली",
+      "delhi",
+      "Delhi"
+    ],
+    "Uttarakhand": [
+      "उत्तराखंड",
+      "uttarakhand",
+      "Uttarakhand"
+    ],
+    "Himachal Pradesh": [
+      "हिमाचल प्रदेश",
+      "himachal-pradesh",
+      "Himachal Pradesh"
+    ],
+    "Bihar": [
+      "बिहार",
+      "bihar",
+      "Bihar"
+    ],
+    "Jharkhand": [
+      "झारखंड",
+      "jharkhand",
+      "Jharkhand"
+    ],
+    "Tamil Nadu": [
+      "तमिलनाडु",
+      "tamil-nadu",
+      "Tamil Nadu"
+    ],
+    "Kerala": [
+      "केरल",
+      "kerala",
+      "Kerala"
+    ],
+    "Keralam": [
+      "केरल",
+      "kerala",
+      "Kerala"
+    ],
+    "Karnataka": [
+      "कर्नाटक",
+      "karnataka",
+      "Karnataka"
+    ],
+    "Andhra Pradesh": [
+      "आंध्र प्रदेश",
+      "andhra-pradesh",
+      "Andhra Pradesh"
+    ],
+    "Telangana": [
+      "तेलंगाना",
+      "telangana",
+      "Telangana"
+    ],
+    "Puducherry": [
+      "पुडुचेरी",
+      "puducherry",
+      "Puducherry"
+    ],
+    "Pondicherry": [
+      "पुडुचेरी",
+      "puducherry",
+      "Puducherry"
+    ],
+    "Goa": [
+      "गोवा",
+      "goa",
+      "Goa"
+    ],
+    "Odisha": [
+      "ओडिशा",
+      "odisha",
+      "Odisha"
+    ],
+    "West Bengal": [
+      "पश्चिम बंगाल",
+      "west-bengal",
+      "West Bengal"
+    ],
+    "Assam": [
+      "असम",
+      "assam",
+      "Assam"
+    ],
+    "Tripura": [
+      "त्रिपुरा",
+      "tripura",
+      "Tripura"
+    ],
+    "Meghalaya": [
+      "मेघालय",
+      "meghalaya",
+      "Meghalaya"
+    ],
+    "Manipur": [
+      "मणिपुर",
+      "manipur",
+      "Manipur"
+    ],
+    "Nagaland": [
+      "नागालैंड",
+      "nagaland",
+      "Nagaland"
+    ],
+    "Mizoram": [
+      "मिज़ोरम",
+      "mizoram",
+      "Mizoram"
+    ],
+    "Arunachal Pradesh": [
+      "अरुणाचल प्रदेश",
+      "arunachal-pradesh",
+      "Arunachal Pradesh"
+    ],
+    "Sikkim": [
+      "सिक्किम",
+      "sikkim",
+      "Sikkim"
+    ],
+    "Jammu and Kashmir": [
+      "जम्मू-कश्मीर",
+      "jammu-kashmir",
+      "Jammu and Kashmir"
+    ],
+    "Ladakh": [
+      "लद्दाख",
+      "ladakh",
+      "Ladakh"
+    ],
+    "Chandigarh": [
+      "चंडीगढ़",
+      "chandigarh",
+      "Chandigarh"
+    ]
+  },
+  "name_en": "Today's Mandi Prices",
+  "short_en": "Mandi Prices"
 }
