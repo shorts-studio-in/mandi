@@ -1,7 +1,7 @@
 {
   "name": "आज का मंडी भाव",
-  "short": "मंडी भाव",
-  "base": "https://example.in",
+  "short": "KisanRates",
+  "base": "https://kisanrates.com",
   "ads": "",
   "goatcounter": "",
   "whatsapp": "",
@@ -193,5 +193,5 @@
     ]
   },
   "name_en": "Today's Mandi Prices",
-  "short_en": "Mandi Prices"
+  "short_en": "KisanRates"
 }
