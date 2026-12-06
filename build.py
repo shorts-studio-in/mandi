@@ -79,6 +79,8 @@ def variety_note(c, v):
     if not v or v.lower() in ("other", "local", "faq", "non-faq") or v.lower() in c.lower(): return ""
     return v
 
+def mc(n): return f"{n} मंडी" if n == 1 else f"{n} मंडियाँ"
+
 def med(xs): return statistics.median(xs) if xs else 0
 
 # ---------------------------------------------------------------- data
@@ -259,15 +261,15 @@ def build():
     key = crop_rank[:8]
     cards = [(by_crop[c][0]["ch"], med([r["md"] for r in by_crop[c]]), f'{nmandi(by_crop[c])} मंडियों का औसत', f"/bhav/{c}/") for c in key]
     states = sorted(by_st, key=lambda s: -len(by_st[s]))
-    sg = "".join(f'<a class="tile" href="/{s}/"><b>{E(by_st[s][0]["sth"])}</b><span>{nmandi(by_st[s])} मंडियाँ · {len(by_st[s])} भाव</span></a>' for s in states)
+    sg = "".join(f'<a class="tile" href="/{s}/"><b>{E(by_st[s][0]["sth"])}</b><span>{mc(nmandi(by_st[s]))} · {len(by_st[s])} भाव</span></a>' for s in states)
     cl = "".join(f'<a href="/bhav/{c}/">{E(by_crop[c][0]["ch"])}</a>' for c in sorted(by_crop, key=lambda c: by_crop[c][0]["ch"]))
-    body = board("आज का मंडी भाव", f"<b>{L}</b> · {nmandi(rows)} मंडियाँ · {len(rows)} भाव · ₹ प्रति क्विंटल", rate_cards(cards))
+    body = board("आज का मंडी भाव", f"<b>{L}</b> · {mc(nmandi(rows))} · {len(rows)} भाव · ₹ प्रति क्विंटल", rate_cards(cards))
     body += f'<section class="pad" id="states"><div class="wrap"><h2>अपना राज्य चुनें</h2><div class="tiles">{sg}</div></div></section>'
     body += f'<section class="pad"><div class="wrap"><h2>फ़सल के अनुसार भाव</h2><div class="chips">{cl}</div></div></section>'
     page("/", f"आज का मंडी भाव {sdate(latest)} – सरसों, गेहूं, सोयाबीन, लहसुन के ताज़ा भाव", f"{L} के ताज़ा मंडी भाव: {nmandi(rows)} मंडियों से सरकारी आँकड़े। हर मंडी, हर फ़सल का न्यूनतम, अधिकतम और औसत भाव।", body)
 
     # ---- crop index
-    cl2 = "".join(f'<a class="tile" href="/bhav/{c}/"><b>{E(by_crop[c][0]["ch"])}</b><span>{nmandi(by_crop[c])} मंडियाँ · औसत {inr(med([r["md"] for r in by_crop[c]]))}</span></a>' for c in crop_rank)
+    cl2 = "".join(f'<a class="tile" href="/bhav/{c}/"><b>{E(by_crop[c][0]["ch"])}</b><span>{mc(nmandi(by_crop[c]))} · औसत {inr(med([r["md"] for r in by_crop[c]]))}</span></a>' for c in crop_rank)
     page("/bhav/", "सभी फ़सलों के आज के मंडी भाव", f"{L}: सभी फ़सलों के ताज़ा मंडी भाव, राज्य और मंडी के अनुसार।",
          board("सभी फ़सलें", f"<b>{L}</b> · {len(by_crop)} फ़सलें") + f'<section class="pad"><div class="wrap"><div class="tiles">{cl2}</div></div></section>', [(None, "सभी फ़सलें")])
 
@@ -276,7 +278,7 @@ def build():
         sth = rr[0]["sth"]
         by_d = defaultdict(list)
         for r in rr: by_d[r["dis"]].append(r)
-        tiles = "".join(f'<a class="tile" href="/{s}/{d}/"><b>{E(x[0]["dih"])}</b><span>{nmandi(x)} मंडियाँ · {len(x)} भाव</span></a>' for d, x in sorted(by_d.items(), key=lambda kv: kv[1][0]["dih"]))
+        tiles = "".join(f'<a class="tile" href="/{s}/{d}/"><b>{E(x[0]["dih"])}</b><span>{mc(nmandi(x))} · {len(x)} भाव</span></a>' for d, x in sorted(by_d.items(), key=lambda kv: kv[1][0]["dih"]))
         bc = defaultdict(list)
         for r in rr: bc[r["cs"]].append(r)
         crops = sorted(bc, key=lambda c: -nmandi(bc[c]))
@@ -284,7 +286,7 @@ def build():
         trs = "".join(
             f'<tr><td><a href="/bhav/{c}/{s}/">{E(bc[c][0]["ch"])}</a></td><td class="num">{nmandi(bc[c])}</td><td class="num">{inr(med([r["md"] for r in bc[c]]))}</td>'
             f'<td class="num">{inr(max(bc[c], key=lambda r: r["md"])["md"])}<span class="mk">{E(max(bc[c], key=lambda r: r["md"])["mkh"])}</span></td></tr>' for c in crops)
-        body = board(f"{E(sth)} मंडी भाव आज", f"<b>{L}</b> · {nmandi(rr)} मंडियाँ · {len(rr)} भाव", rate_cards(cards))
+        body = board(f"{E(sth)} मंडी भाव आज", f"<b>{L}</b> · {mc(nmandi(rr))} · {len(rr)} भाव", rate_cards(cards))
         body += f'<section class="pad"><div class="wrap"><h2>ज़िला चुनें</h2><div class="tiles">{tiles}</div></div></section>'
         body += (f'<section class="pad"><div class="wrap"><h2>{E(sth)} में फ़सलों के भाव</h2><p class="lede">औसत = सभी मंडियों के औसत भाव का मध्य मान। फ़सल पर टैप करें, हर मंडी का भाव देखें।</p>'
                  f'<div class="scroll"><table><thead><tr><th>फ़सल</th><th class="num">मंडियाँ</th><th class="num">औसत भाव</th><th class="num">सबसे ऊँचा</th></tr></thead><tbody>{trs}</tbody></table></div></div></section>')
@@ -299,7 +301,7 @@ def build():
             dcr = sorted(dc, key=lambda c: -nmandi(dc[c]))
             cards = [(dc[c][0]["ch"], max(r["md"] for r in dc[c]), max(dc[c], key=lambda r: r["md"])["mkh"], f"/bhav/{c}/{s}/") for c in dcr[:4]]
             mt = "".join(f'<a class="tile" href="/{s}/{d}/{k}/"><b>{E(n)}</b><span>{sum(1 for r in dr if r["mks"] == k)} भाव</span></a>' for k, n in mks)
-            body = board(f"{E(dih)} मंडी भाव आज", f"<b>{L}</b> · {len(mks)} मंडियाँ · {len(dr)} भाव · ₹ प्रति क्विंटल", rate_cards(cards))
+            body = board(f"{E(dih)} मंडी भाव आज", f"<b>{L}</b> · {mc(len(mks))} · {len(dr)} भाव · ₹ प्रति क्विंटल", rate_cards(cards))
             body += compare(dr)
             body += (f'<section class="pad"><div class="wrap"><h2>{E(dih)} ज़िले के सभी भाव</h2><p class="lede">मंडी चुनें या फ़सल का नाम लिखें। किलो का भाव = क्विंटल भाव ÷ 100।</p>'
                      + table(sorted(dr, key=lambda r: (r["ch"], -r["md"])), latest, ["crop", "min", "max", "modal"], filt=mks if len(mks) > 1 else None,
@@ -328,16 +330,16 @@ def build():
         top = sorted(cr, key=lambda r: -r["md"])[:10]
         sts = sorted(bs, key=lambda s: -nmandi(bs[s]))
         cards = [(bs[s][0]["sth"], med([r["md"] for r in bs[s]]), f"{nmandi(bs[s])} मंडियों का औसत", f"/bhav/{c}/{s}/") for s in sts[:4]]
-        body = board(f"{E(ch)} का भाव आज", f"<b>{L}</b> · {nmandi(cr)} मंडियाँ · औसत {inr(med([r['md'] for r in cr]))} प्रति क्विंटल", rate_cards(cards))
+        body = board(f"{E(ch)} का भाव आज", f"<b>{L}</b> · {mc(nmandi(cr))} · औसत {inr(med([r['md'] for r in cr]))} प्रति क्विंटल", rate_cards(cards))
         body += (f'<section class="pad"><div class="wrap"><h2>आज {E(ch)} का सबसे ऊँचा भाव कहाँ</h2><p class="lede">औसत (मॉडल) भाव के अनुसार ऊपर की {len(top)} मंडियाँ। किस्म और गुणवत्ता से भाव अलग होते हैं।</p>'
                  + bars([(r["mkh"], f'{r["dih"]}, {r["sth"]}' + (f' · {r["vn"]}' if r["vn"] else ""), r["md"], mk_url(r)) for r in top]) + "</div></section>")
         body += ('<section class="pad"><div class="wrap"><h2>राज्य के अनुसार</h2><div class="tiles">' + "".join(
-            f'<a class="tile" href="/bhav/{c}/{s}/"><b>{E(bs[s][0]["sth"])}</b><span>{nmandi(bs[s])} मंडियाँ · औसत {inr(med([r["md"] for r in bs[s]]))}</span></a>' for s in sts) + "</div></div></section>")
+            f'<a class="tile" href="/bhav/{c}/{s}/"><b>{E(bs[s][0]["sth"])}</b><span>{mc(nmandi(bs[s]))} · औसत {inr(med([r["md"] for r in bs[s]]))}</span></a>' for s in sts) + "</div></div></section>")
         page(f"/bhav/{c}/", f"{ch} का भाव आज {sdate(latest)} – सभी मंडियों के ताज़ा भाव", f"{L}: {ch} का आज का मंडी भाव। {nmandi(cr)} मंडियों से सरकारी आँकड़े, सबसे ऊँचा भाव कहाँ।", body, [("/bhav/", "सभी फ़सलें"), (None, ch)])
         for s, sr in bs.items():
             sth = sr[0]["sth"]
             sr = sorted(sr, key=lambda r: -r["md"])
-            body = board(f"{E(sth)} में {E(ch)} का भाव आज", f"<b>{L}</b> · {nmandi(sr)} मंडियाँ · औसत {inr(med([r['md'] for r in sr]))} · सबसे ऊँचा {inr(sr[0]['md'])} ({E(sr[0]['mkh'])})")
+            body = board(f"{E(sth)} में {E(ch)} का भाव आज", f"<b>{L}</b> · {mc(nmandi(sr))} · औसत {inr(med([r['md'] for r in sr]))} · सबसे ऊँचा {inr(sr[0]['md'])} ({E(sr[0]['mkh'])})")
             body += (f'<section class="pad"><div class="wrap"><h2>सबसे ऊँचे भाव वाली मंडियाँ</h2>' + bars([(r["mkh"], r["dih"] + (f' · {r["vn"]}' if r["vn"] else ""), r["md"], mk_url(r)) for r in sr[:12]]) + "</div></section>")
             body += (f'<section class="pad"><div class="wrap"><h2>{E(sth)} की सभी मंडियों में {E(ch)}</h2>'
                      + table(sr, latest, ["place", "min", "max", "modal", "chg"], search=len(sr) > 8, share_title=f"{sth} में {ch} का भाव, {sdate(latest)} (₹/क्विंटल)")
