@@ -2,6 +2,7 @@
 # One-time setup on the Oracle server (India IP, which data.gov.in accepts).
 # Run:  curl -s https://raw.githubusercontent.com/shorts-studio-in/mandi/main/server/setup.sh | bash
 set -euo pipefail
+trap 'echo "Setup stopped at line $LINENO. Send this to Claude."' ERR
 DIR="$HOME/mandi"
 [ -d "$DIR/.git" ] || git clone -q https://github.com/shorts-studio-in/mandi "$DIR"
 cd "$DIR"
@@ -17,7 +18,7 @@ Host github-mandi
   IdentitiesOnly yes
 CFG
 chmod 600 ~/.ssh/config
-ssh-keyscan -q github.com >> ~/.ssh/known_hosts 2>/dev/null
+ssh-keyscan -q github.com >> ~/.ssh/known_hosts 2>/dev/null || true
 git remote set-url --push origin git@github-mandi:shorts-studio-in/mandi.git
 git config user.name "Mandi bot (Oracle)"
 git config user.email "actions@users.noreply.github.com"
@@ -27,7 +28,7 @@ git config user.email "actions@users.noreply.github.com"
 chmod 600 "$HOME/mandi.env"
 
 # Twice a day, India time: 19:10 and 08:10.
-( crontab -l 2>/dev/null | grep -v mandi/server/fetch.sh ; echo "10 19,8 * * * bash $DIR/server/fetch.sh >> $HOME/mandi-fetch.log 2>&1" ) | crontab -
+( crontab -l 2>/dev/null | grep -v mandi/server/fetch.sh || true; echo "10 19,8 * * * bash $DIR/server/fetch.sh >> $HOME/mandi-fetch.log 2>&1" ) | crontab -
 
 echo
 echo "Setup done. Two things left:"
