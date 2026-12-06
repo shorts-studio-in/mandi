@@ -16,17 +16,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 STATES = json.load(open(os.path.join(HERE, "config.json"), encoding="utf8"))["states"]
 KEEP_DAYS = 120
+PAGE = int(os.environ.get("DATAGOV_PAGE", "500"))
+UA = "Mozilla/5.0 (X11; Linux x86_64) mandi-bhav/1.0 (+https://github.com/shorts-studio-in/mandi)"
 MIN_ROWS = 1500  # an all-India day is normally 10,000-20,000 rows
 
 def get(offset, limit):
     q = urllib.parse.urlencode({"api-key": KEY, "format": "json", "limit": limit, "offset": offset})
     for attempt in range(6):
         try:
-            with urllib.request.urlopen(f"{API}?{q}", timeout=60) as r:
+            req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as r:
                 return json.load(r)
         except Exception as e:
             wait = 5 * (attempt + 1)
-            print(f"offset {offset}: {e}; retry in {wait}s", file=sys.stderr)
+            print(f"offset {offset}: {e}; retry in {wait}s", file=sys.stderr, flush=True)
             time.sleep(wait)
     raise SystemExit(f"API failed at offset {offset}")
 
@@ -40,15 +43,16 @@ def num(v):
 def main():
     if not KEY:
         raise SystemExit("DATAGOV_KEY is not set")
-    first = get(0, 1000)
+    first = get(0, PAGE)
     total = int(first.get("total") or 0)
     recs = list(first.get("records") or [])
-    step = len(recs) or 1000
+    step = PAGE
     while len(recs) < total:
         page = get(len(recs), step).get("records") or []
         if not page:
             break
         recs += page
+        print(f"  {len(recs)}/{total}", flush=True)
         time.sleep(0.4)
     print(f"API total {total}, fetched {len(recs)}")
     if len(recs) < MIN_ROWS:
