@@ -36,6 +36,11 @@ DAYS_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "
 
 CAT = {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf8")) for f in sorted(glob.glob(os.path.join(HERE, "i18n", "*.json")))}
 LANGS = ["hi", "en"] + sorted(CAT)            # hi = site root, others under /<code>/
+# Regional languages cover their own state only (keeps the site under Cloudflare's 20,000-file limit):
+# /kn/ has the home, crop and MSP pages plus every Karnataka page, built from Karnataka rows.
+REGION = {"kn": "karnataka"}
+BUILT = {}                                      # regional lang -> set of language-neutral paths it has
+has_page = lambda l, path: l not in REGION or l == LANG or path in BUILT.get(l, ()) or path == "/__PATH__/"
 LABEL = {"hi": "हिंदी", "en": "English", **{k: v["label"] for k, v in CAT.items()}}
 LOCALE = {"hi": "hi_IN", "en": "en_IN", **{k: v["locale"] for k, v in CAT.items()}}
 FONT_EXTRA = {"kn": "&family=Noto+Sans+Kannada:wght@400;600;800", "ta": "&family=Noto+Sans+Tamil:wght@400;600;800", "te": "&family=Noto+Sans+Telugu:wght@400;600;800"}
@@ -159,7 +164,7 @@ def page(path, title, desc, body, crumbs=(), share="", ret=False):
     """path is language-neutral ("/rajasthan/"); the English copy is written under /en/."""
     home = P + "/"
     nav = "".join(f'<a href="{h}">{x}</a>' for h, x in [(home, T("होम", "Home", "Home")), (P + "/bhav/", T("सभी फ़सलें", "All crops", "All crops")), (P + "/msp/", "MSP"), (home + "#states", T("राज्य", "States", "States"))])
-    nav += "".join(f'<a class="lang" href="{pfx(l)}{path}" hreflang="{l}" lang="{l}">{LABEL[l]}</a>' for l in LANGS if l != LANG)
+    nav += "".join(f'<a class="lang" href="{pfx(l)}{path}" hreflang="{l}" lang="{l}">{LABEL[l]}</a>' for l in LANGS if l != LANG and has_page(l, path))
     cr = ""
     if crumbs:
         items = [(home, T("होम", "Home", "Home"))] + [((P + h) if h else None, t) for h, t in crumbs]
@@ -171,7 +176,7 @@ def page(path, title, desc, body, crumbs=(), share="", ret=False):
     ads = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={CFG["ads"]}" crossorigin="anonymous"></script>' if CFG["ads"] else ""
     gc = f'<script data-goatcounter="https://{CFG["goatcounter"]}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if CFG["goatcounter"] else ""
     wa = f'<a href="{E(CFG["whatsapp"])}" target="_blank" rel="noopener">{T("WhatsApp चैनल", "WhatsApp channel", "WhatsApp channel")}</a>' if CFG["whatsapp"] else ""
-    alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{pfx(l)}{path}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{BASE}{path}">'
+    alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{pfx(l)}{path}">' for l in LANGS if has_page(l, path)) + f'<link rel="alternate" hreflang="x-default" href="{BASE}{path}">'
     src = T("<b>स्रोत:</b> Agmarknet, कृषि एवं किसान कल्याण मंत्रालय, भारत सरकार (data.gov.in)। भाव मंडी द्वारा रिपोर्ट किए अनुसार, ₹ प्रति क्विंटल। भाव गुणवत्ता, नमी और किस्म के अनुसार बदलते हैं; बेचने से पहले अपनी मंडी में पुष्टि करें।",
             "<b>Source:</b> Agmarknet, Ministry of Agriculture &amp; Farmers Welfare, Government of India (data.gov.in). Prices as reported by each mandi, ₹ per quintal. Prices vary with quality, moisture and variety; confirm at your mandi before selling.", "<b>Source:</b> Agmarknet, Ministry of Agriculture &amp; Farmers Welfare, Government of India (data.gov.in). Prices as reported by each mandi, ₹ per quintal. Prices vary with quality, moisture and variety; confirm at your mandi before selling.")
     doc = f"""<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -601,14 +606,30 @@ def build():
     shutil.copytree(os.path.join(HERE, "assets"), os.path.join(OUT, "assets"))
     for f in ("favicon.svg", "_headers", "robots.txt"):
         if os.path.exists(os.path.join(HERE, "static", f)): shutil.copy(os.path.join(HERE, "static", f), OUT)
-    for lang in LANGS:
-        use_lang(lang, rows)
-        build_lang(rows, latest)
+    for lang in sorted(LANGS, key=lambda l: l not in REGION):   # regional first, so the others know which pages exist
+        lrows = [r for r in rows if r["sts"] == REGION[lang]] if lang in REGION else rows
+        if not lrows:
+            BUILT[lang] = set(); continue
+        n0 = len(PAGES)
+        use_lang(lang, lrows)
+        build_lang(lrows, latest)
+        if lang in REGION:
+            BUILT[lang] = {p[len(pfx(lang)):] for p in PAGES[n0:]}
     rate_urls = write_rate_data(rows, latest)
     use_lang("hi", rows)
-    sm = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{latest}</lastmod></url>" for p in PAGES)
-    sm += "".join(f"<url><loc>{BASE}{pfx(l)}{u}</loc><lastmod>{latest}</lastmod></url>" for u in rate_urls for l in LANGS)
-    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf8").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    locs = [f"{BASE}{p}" for p in PAGES]
+    locs += [f"{BASE}{pfx(l)}{u}" for u in rate_urls for l in LANGS
+             if l not in REGION or u.split("/")[3] == REGION[l]]
+    # sitemap index: Google allows at most 50,000 URLs per sitemap file
+    parts = [locs[i:i + 40000] for i in range(0, len(locs), 40000)]
+    for i, part in enumerate(parts, 1):
+        open(os.path.join(OUT, f"sitemap-{i}.xml"), "w", encoding="utf8").write(
+            '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(f"<url><loc>{u}</loc><lastmod>{latest}</lastmod></url>" for u in part) + "</urlset>")
+    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf8").write(
+        '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<sitemap><loc>{BASE}/sitemap-{i}.xml</loc><lastmod>{latest}</lastmod></sitemap>" for i in range(1, len(parts) + 1))
+        + "</sitemapindex>")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     json.dump({k: sorted(v) for k, v in unmapped.items()}, open(os.path.join(HERE, "unmapped.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     states = len({r["sts"] for r in rows}); crops = len({r["cs"] for r in rows})
