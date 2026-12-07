@@ -122,6 +122,9 @@ def avg_of(n): return T(f"{n} मंडियों का औसत", f"average
 def med(xs): return statistics.median(xs) if xs else 0
 
 # ---------------------------------------------------------------- data
+MIN_MODAL = 20  # ₹/quintal; anything lower is a unit mistake in the source (0.2 ₹/kg)
+
+
 def load():
     files = sorted(glob.glob(os.path.join(DATA, "days", "*.json")))
     if not files: raise SystemExit("no data in data/days/")
@@ -130,6 +133,7 @@ def load():
         d = os.path.basename(f)[:10]
         for st, di, mk, co, va, gr, mn, mx, md in json.load(open(f, encoding="utf8")):
             if st not in CFG["states"]: continue
+            if md < MIN_MODAL: continue   # per-bunch / per-piece reports (e.g. ₹6 for methi), not ₹ per quintal
             hist[(st, di, mk, co, va, gr)].append((d, mn, mx, md))
     latest = max(os.path.basename(f)[:10] for f in files)
     cut = (datetime.date.fromisoformat(latest) - datetime.timedelta(days=WINDOW)).isoformat()

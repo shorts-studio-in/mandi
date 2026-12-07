@@ -78,8 +78,8 @@ def clean(recs):
             d = datetime.datetime.strptime(str(g["arrival_date"]).strip()[:10], "%d/%m/%Y").date().isoformat()
         except Exception:
             bad += 1; continue
-        if not md or md <= 0 or mn is None or mx is None or mn > mx * 1.001 or not (mn * 0.999 <= md <= mx * 1.001):
-            bad += 1; continue  # skip impossible rows instead of showing them
+        if not md or md < 20 or mn is None or mx is None or mn > mx * 1.001 or not (mn * 0.999 <= md <= mx * 1.001):
+            bad += 1; continue  # skip impossible rows (and per-bunch prices under ₹20/quintal) instead of showing them
         s = lambda k: str(g.get(k) or "").strip()
         rows.append([d, s("state"), s("district"), s("market"), s("commodity"), s("variety"), s("grade"), mn, mx, md])
     return rows, bad
