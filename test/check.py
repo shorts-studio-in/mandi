@@ -1,17 +1,20 @@
 """Test-only: build from a synthetic multi-day, two-state fixture (never published) and check pages."""
 import json, os, random, subprocess, tempfile, sys, glob, re
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-real = json.load(open(os.path.join(here, "data/days/2026-12-03.json")))
+# fixture: only Kota (Rajasthan) rows, so the test does not change as data/ grows (backfill adds all India)
+real = [r for r in json.load(open(os.path.join(here, "data/days/2026-12-03.json"))) if r[0] == "Rajasthan" and r[1] == "Kota"]
+assert real, "fixture needs Kota rows in data/days/2026-12-03.json"
 tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/days")
 random.seed(1)
 for i, d in enumerate(["2026-11-27", "2026-11-28", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"]):
-    rows = []
+    rows, indore = [], []
     for r in real:
         f = 1 + random.uniform(-.04, .04) * (5 - i)
         mn, mx, md = [round(x * f) for x in r[6:9]]
         rows.append(r[:6] + [mn, max(mx, md), md])
-        rows.append(["Madhya Pradesh", "Indore", "Indore APMC"] + r[3:6] + [mn, max(mx, md), md])
-    if i == 5: rows = rows[:-6]          # some mandis did not report today -> "old" label
+        indore.append(["Madhya Pradesh", "Indore", "Indore APMC"] + r[3:6] + [mn, max(mx, md), md])
+    if i == 5: indore = indore[:-3]      # some Indore crops did not report today -> "old" label
+    rows += indore
     json.dump(rows, open(f"{tmp}/days/{d}.json", "w"))
 out = tempfile.mkdtemp()
 env = dict(os.environ, MANDI_DATA=tmp, MANDI_OUT=out)
