@@ -631,6 +631,8 @@ def build():
         + "".join(f"<sitemap><loc>{BASE}/sitemap-{i}.xml</loc><lastmod>{latest}</lastmod></sitemap>" for i in range(1, len(parts) + 1))
         + "</sitemapindex>")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    if CFG["ads"]:   # AdSense needs ads.txt at the site root to authorise the account
+        open(os.path.join(OUT, "ads.txt"), "w").write(f"google.com, {CFG['ads'].replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
     json.dump({k: sorted(v) for k, v in unmapped.items()}, open(os.path.join(HERE, "unmapped.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     states = len({r["sts"] for r in rows}); crops = len({r["cs"] for r in rows})
     print(f"rate pages: {len(rate_urls)} x {len(LANGS)} languages (worker)")
