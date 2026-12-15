@@ -29,3 +29,6 @@
     });
   });
 })();
+
+/* AnoMai Games cross-promo card (content lives at anomaigames.com/promo.js) */
+(function () { var s = document.createElement("script"); s.async = true; s.src = "https://anomaigames.com/promo.js?s=kisanrates"; (document.head || document.documentElement).appendChild(s); })();
